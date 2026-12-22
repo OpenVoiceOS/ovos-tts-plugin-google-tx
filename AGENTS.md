@@ -8,7 +8,7 @@ OVOS TTS plugin that synthesises speech via the undocumented Google Translate sp
 pip install .
 ```
 
-Runtime deps: `ovos-plugin-manager>=1.0.0,<3.0.0` and `gTTS`.
+Runtime deps: `ovos-plugin-manager>=2.1.0` and `gTTS`.
 
 ## Test
 
