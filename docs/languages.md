@@ -97,9 +97,12 @@ The `available_languages` property of the plugin returns the same codes.
 gTTS lists Hebrew as `iw`, Javanese as `jw`, Norwegian as `no` and Filipino as `tl`.
 The plugin sends `he` for `he-IL` and `iw`, `jv` for `jv-ID`, `nb` for `nb-NO` and `fil` for `fil-PH`.
 For Filipino, use the tag `tl-PH`. The plugin then sends `tl`.
+For Norwegian, use the tag `no-NO`. The plugin then sends `no`.
 
 With `lang_check` set to `true`, gTTS rejects the codes `he`, `jv`, `nb` and `fil`.
 With `lang_check` set to `false`, the plugin sends the code to Google without a check.
+
+[Issue #56](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/issues/56) tracks this limit.
 
 ### European Portuguese
 
