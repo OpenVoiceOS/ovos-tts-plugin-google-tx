@@ -92,12 +92,13 @@ The `available_languages` property of the plugin returns the same codes.
 
 ## Limits
 
-### Hebrew, Javanese and Norwegian Bokmål
+### Hebrew, Javanese, Norwegian Bokmål and Filipino
 
-gTTS lists Hebrew as `iw`, Javanese as `jw` and Norwegian as `no`.
-The plugin sends `he` for `he-IL` and `iw`, `jv` for `jv-ID` and `nb` for `nb-NO`.
+gTTS lists Hebrew as `iw`, Javanese as `jw`, Norwegian as `no` and Filipino as `tl`.
+The plugin sends `he` for `he-IL` and `iw`, `jv` for `jv-ID`, `nb` for `nb-NO` and `fil` for `fil-PH`.
+For Filipino, use the tag `tl-PH`. The plugin then sends `tl`.
 
-With `lang_check` set to `true`, gTTS rejects these codes.
+With `lang_check` set to `true`, gTTS rejects the codes `he`, `jv`, `nb` and `fil`.
 With `lang_check` set to `false`, the plugin sends the code to Google without a check.
 
 ### European Portuguese
