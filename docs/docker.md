@@ -44,9 +44,16 @@ The build installs the plugin from the files of your clone.
 
 ## Compose
 
-`docker-compose.yml` names the image tag `latest`, which the `docker` workflow sets from the `master` branch.
+`docker-compose.yml` names the image tag `latest`.
+The `docker` workflow sets that tag for the `master` branch, which does not contain the workflow.
 The compose file checks `/status` every 60 seconds.
-To run a local build, replace the `image:` line with `build: .`, then run:
+
+Before you start the service, do one of these steps:
+
+- To run the published image, change the tag in the `image:` line to `dev`.
+- To run a local build, replace the `image:` line with `build: .`.
+
+Then run:
 
 ```bash
 docker compose up -d

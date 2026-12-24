@@ -30,8 +30,8 @@ flowchart TD
 ## Where the tag comes from
 
 1. The `lang` argument of `get_tts`, when the caller gives one.
-2. If not, the `lang` value of the plugin configuration.
-3. If there is none, the language of the OVOS session.
+2. If not, the `lang` value of the plugin configuration. When OpenVoiceOS loads the plugin, it fills a missing value with the `lang` of the `tts` section, or else with the top-level `lang`.
+3. If your own code creates the class without a `lang` value, the language of the OVOS session.
 
 When `ovos-audio` speaks, it passes the session language as the argument.
 The `lang` key of the plugin has no effect on that speech.

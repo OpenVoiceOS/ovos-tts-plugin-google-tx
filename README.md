@@ -55,7 +55,7 @@ Add this to `mycroft.conf`:
 | `tld` | `"com"` | The host is `translate.google.<tld>`. A [regional tag](docs/languages.md#regional-tags) replaces this value. |
 | `slow` | `false` | `true` requests slow speech. |
 | `lang_check` | `false` | `true` makes gTTS check the language code before the request. Read the [limits](docs/languages.md#limits) first. |
-| `lang` | the top-level `lang` | Applies only to a call that carries no language. See [where the tag comes from](docs/languages.md#where-the-tag-comes-from). |
+| `lang` | the `lang` of the `tts` section, or else the top-level `lang` | Applies only to a call that carries no language. See [where the tag comes from](docs/languages.md#where-the-tag-comes-from). |
 
 The plugin has no voice choice: it ignores the `voice` setting.
 
