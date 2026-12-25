@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.6a2](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/tree/1.0.6a2) (2026-12-25)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/compare/1.0.6a1...1.0.6a2)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#57](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/pull/57) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.0.6a1](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/tree/1.0.6a1) (2026-12-22)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/compare/1.0.5a6...1.0.6a1)
@@ -108,110 +116,6 @@
 **Merged pull requests:**
 
 - Update requirements.txt [\#21](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/pull/21) ([JarbasAl](https://github.com/JarbasAl))
-
-## [1.0.3](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/tree/1.0.3) (2025-06-08)
-
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/compare/1.0.3a1...1.0.3)
-
-**Merged pull requests:**
-
-- Release 1.0.3a1 [\#20](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/pull/20) ([github-actions[bot]](https://github.com/apps/github-actions))
-
-## [1.0.3a1](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/tree/1.0.3a1) (2025-06-08)
-
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/compare/1.0.2...1.0.3a1)
-
-**Merged pull requests:**
-
-- fix: compatibility with ovos-plugin-manager 1.X.X [\#19](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/pull/19) ([JarbasAl](https://github.com/JarbasAl))
-
-## [1.0.2](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/tree/1.0.2) (2025-04-09)
-
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/compare/1.0.2a1...1.0.2)
-
-**Merged pull requests:**
-
-- Release 1.0.2a1 [\#18](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/pull/18) ([github-actions[bot]](https://github.com/apps/github-actions))
-
-## [1.0.2a1](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/tree/1.0.2a1) (2025-04-09)
-
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/compare/1.0.1...1.0.2a1)
-
-**Merged pull requests:**
-
-- fix: available languages [\#17](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/pull/17) ([JarbasAl](https://github.com/JarbasAl))
-
-## [1.0.1](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/tree/1.0.1) (2024-12-14)
-
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/compare/1.0.1a1...1.0.1)
-
-**Merged pull requests:**
-
-- Release 1.0.1a1 [\#16](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/pull/16) ([github-actions[bot]](https://github.com/apps/github-actions))
-
-## [1.0.1a1](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/tree/1.0.1a1) (2024-12-14)
-
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/compare/1.0.0...1.0.1a1)
-
-**Merged pull requests:**
-
-- fix: lang code handling [\#15](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/pull/15) ([JarbasAl](https://github.com/JarbasAl))
-
-## [1.0.0](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/tree/1.0.0) (2024-09-25)
-
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/compare/1.0.0a1...1.0.0)
-
-**Merged pull requests:**
-
-- Release 1.0.0a1 [\#13](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/pull/13) ([github-actions[bot]](https://github.com/apps/github-actions))
-
-## [1.0.0a1](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/tree/1.0.0a1) (2024-09-25)
-
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/compare/0.0.4...1.0.0a1)
-
-**Breaking changes:**
-
-- feat!:tld\_support [\#12](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/pull/12) ([JarbasAl](https://github.com/JarbasAl))
-
-## [0.0.4](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/tree/0.0.4) (2024-09-25)
-
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/compare/0.0.4a4...0.0.4)
-
-**Fixed bugs:**
-
-- fix/plugin\_config [\#8](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/pull/8) ([JarbasAl](https://github.com/JarbasAl))
-
-**Merged pull requests:**
-
-- Release 0.0.4a4 [\#11](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/pull/11) ([github-actions[bot]](https://github.com/apps/github-actions))
-
-## [0.0.4a4](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/tree/0.0.4a4) (2024-09-25)
-
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/compare/V0.0.4a3...0.0.4a4)
-
-**Merged pull requests:**
-
-- feat:semver [\#10](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/pull/10) ([JarbasAl](https://github.com/JarbasAl))
-
-## [V0.0.4a3](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/tree/V0.0.4a3) (2023-03-15)
-
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/compare/V0.0.4a2...V0.0.4a3)
-
-## [V0.0.4a2](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/tree/V0.0.4a2) (2023-03-14)
-
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/compare/e41bcfeb8a1ddf2c409d256542faca0896ca2d24...V0.0.4a2)
-
-**Implemented enhancements:**
-
-- feat/available\_languages [\#6](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/pull/6) ([NeonJarbas](https://github.com/NeonJarbas))
-- feat/sample\_configs [\#5](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/pull/5) ([NeonJarbas](https://github.com/NeonJarbas))
-
-**Merged pull requests:**
-
-- update plugin config [\#9](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/pull/9) ([JarbasAl](https://github.com/JarbasAl))
-- add "offline" metadata key [\#7](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/pull/7) ([NeonJarbas](https://github.com/NeonJarbas))
-- Added lang as an optional parameter to get\_tts [\#3](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/pull/3) ([Joanguitar](https://github.com/Joanguitar))
-- add disclaimer [\#2](https://github.com/OpenVoiceOS/ovos-tts-plugin-google-tx/pull/2) ([JarbasAl](https://github.com/JarbasAl))
 
 
 
