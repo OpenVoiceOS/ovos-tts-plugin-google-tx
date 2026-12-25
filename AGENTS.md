@@ -1,52 +1,57 @@
 # ovos-tts-plugin-google-tx
 
-OVOS TTS plugin that synthesises speech via the undocumented Google Translate speech endpoint, wrapping the `gTTS` library.
+An OpenVoiceOS TTS plugin that synthesizes speech with the speech endpoint of Google Translate, through `gTTS`.
+Google does not document the endpoint.
+
+## Map
+
+| Path | Content |
+| :--- | :--- |
+| `ovos_tts_plugin_google_tx/__init__.py` | `GoogleTranslateTTS` and `REGIONAL_CONFIGS`, the table of tag, code and host |
+| `ovos_tts_plugin_google_tx/version.py` | Version numbers |
+| `pyproject.toml` | Metadata, dependencies and the `opm.tts` entry point `ovos-tts-plugin-google-tx` |
+| `test/end2end/test_tts_intelligibility.py` | Synthesizes phrases, transcribes them and checks the word error rate |
+| `Dockerfile`, `docker-compose.yml` | Container that serves the plugin with `ovos-tts-server` |
+| `scripts/` | Scripts that change the numbers in `version.py` |
+| `docs/` | User pages and `check_examples.py` |
 
 ## Setup
 
-```
-pip install .
-```
-
-Runtime deps: `ovos-plugin-manager>=2.1.0` and `gTTS`.
-
-## Test
-
-No test suite exists. `setup.py` defines no test deps and there is no `tests/` directory. Manual smoke test:
-
-```
-python -m ovos_tts_plugin_google_tx
+```bash
+uv venv
+uv pip install --python .venv/bin/python --prerelease=allow -e ".[test]"
 ```
 
-The `__main__` block in `ovos_tts_plugin_google_tx/__init__.py` synthesises sample phrases (Dutch, English regional accents, Portuguese) to `.mp3` files in the cwd. This requires network access to Google Translate.
+## Test and lint
 
-## Lint/Typecheck
+| Workflow in `.github/workflows/` | Local command |
+| :--- | :--- |
+| `tts-intelligibility.yml` | `TTS_MAX_WER=0.5 .venv/bin/python -m pytest test/end2end/test_tts_intelligibility.py -v -s` |
+| `lint.yml` | `ruff check .` |
+| `docker.yml` | `docker build -t google-tx-tts .` |
 
-None configured.
+The intelligibility test needs access to Google Translate and a speech recognition model.
 
-## Layout
+`build-tests.yml` builds and installs the package. It runs no tests.
+`opm-check.yml`, `repo-health.yml`, `license_check.yml`, `pip_audit.yml` and `release-preview.yml` call reusable workflows of `OpenVoiceOS/gh-automations`.
+`release_workflow.yml` and `publish_stable.yml` publish releases.
 
-- `ovos_tts_plugin_google_tx/__init__.py` — the entire plugin: `GoogleTranslateTTS(TTS)` and the `REGIONAL_CONFIGS` accent/tld map.
-- `ovos_tts_plugin_google_tx/version.py` — version constants consumed by `setup.py`.
-- Entry point group: `mycroft.plugin.tts` → `GoogleTranslateTTS`. Config module name: `ovos-tts-plugin-google-tx`.
+Check the docs tables against the code:
 
-`get_tts(sentence, wav_file, lang, voice)` standardizes the lang tag, maps known regional tags to a `lang`+`tld` pair via `REGIONAL_CONFIGS`, otherwise strips the region subtag, then calls `gTTS().save()`. `voice` is unsupported. Output is mp3 (`audio_ext="mp3"`). `available_languages` is derived from `gtts.lang.tts_langs()`.
+```bash
+python3 docs/check_examples.py
+```
 
-## Conventions (org hard rules)
+## Rules
 
-- Branches: `dev` (work) and `master` (stable). NEVER `main`.
-- Never edit `version.py`; gh-automations bump semver from conventional-commit prefixes (`feat:`/`fix:`/`feat!:`).
-- New repos private by default.
-- Commit identity: JarbasAi <jarbasai@mailfence.com>.
-- Reference reusable workflows at `@dev`.
-- No Neon / `neon-*` references.
-- No meta-commentary (no history, dates, or design narrative) in docs, commits, code comments, or PRs — describe current state only.
-- CI is provided by the shared gh-automations workflows.
+- The mean word error rate of the intelligibility test must be `0.5` or less.
+- `repo-health.yml` checks the `START_VERSION_BLOCK` and `END_VERSION_BLOCK` markers in `version.py`.
+- The release workflows write `version.py`. Do not edit it by hand.
+- PR titles use conventional commit prefixes.
+- A change to `REGIONAL_CONFIGS` or to a configuration default needs the same change in `README.md` and `docs/`.
 
-## Gotchas
+## Behavior to know
 
-- Leverages an undocumented Google Translate endpoint; can break without notice and is unsuitable for production/commercial use.
-- CI `build_tests.yml` and `license_tests.yml` call `neongeckocom/.github` and pin reusable workflows at `@master`; `publish_stable.yml`/`release_workflow.yml` call `TigreGotico/gh-automations@master`. Org convention is `OpenVoiceOS/gh-automations` reusable workflows pinned at `@dev`.
-- `build_tests.yml` manifest check ignores `test/**` though no tests exist.
-- `tld` defaults to `com`; can be overridden in config to route around network blocks of `google.com` or to force accents.
-- `lang_check` defaults to `False`, so invalid langs fail only at request time.
+- `get_tts` receives the session language from `ovos-audio`, so the plugin `lang` key does not apply there.
+- A tag in `REGIONAL_CONFIGS` replaces the `tld` setting.
+- `voice` is ignored, and the output is MP3.
