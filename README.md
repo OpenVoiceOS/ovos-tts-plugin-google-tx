@@ -1,65 +1,94 @@
-## Description
-OVOS TTS plugin for [gTTS](https://github.com/pndurette/gTTS)
+# ovos-tts-plugin-google-tx
 
-### Disclaimer
+<!-- agent-hint
+covers: what the plugin does, install, configuration keys and a Python example
+source: ovos_tts_plugin_google_tx/__init__.py, pyproject.toml
+generated: no
+verify: python3 docs/check_examples.py
+see: docs/index.md
+-->
 
-[gTTS](https://github.com/pndurette/gTTS) is *not* affiliated with Google or Google Cloud. Breaking upstream changes *can* occur without notice. This project is leveraging the undocumented [Google Translate](https://translate.google.com) speech functionality and is *different* from [Google Cloud Text-to-Speech](https://cloud.google.com/text-to-speech/).
+This [OpenVoiceOS](https://github.com/OpenVoiceOS) text-to-speech (TTS) plugin speaks with the voices of [Google Translate](https://translate.google.com).
+It sends the text through [gTTS](https://github.com/pndurette/gTTS) and writes an MP3 file.
 
-Usage of this plugin is in a somewhat legal grey area, it does exactly what your browser does when it presses the speak button in google translate. 
+## Disclaimer
 
-It can stop working at any time and should never be used in production or commercially!
+gTTS is not affiliated with Google or Google Cloud.
+The plugin uses the speech endpoint behind Google Translate, which Google does not document.
+It is not [Google Cloud Text-to-Speech](https://cloud.google.com/text-to-speech/).
+Its use is a legal gray area.
+A change at Google can break the plugin at any time.
+Do not use it in production or for commercial purposes.
 
-![](./gtts.png)
+![The speak button under a translation on the Google Translate web page](gtts.png)
 
 ## Install
 
-`pip install ovos-tts-plugin-google-tx`
+```bash
+uv pip install --prerelease=allow ovos-tts-plugin-google-tx
+```
+
+The stable release on PyPI requires an `ovos-plugin-manager` older than 2.0.0, so install a prerelease.
+
+Install the plugin in the Python environment that runs OpenVoiceOS, then restart OpenVoiceOS.
+The plugin needs an internet connection. It needs no API key.
 
 ## Configuration
 
-```json
-  "tts": {
-    "module": "ovos-tts-plugin-google-tx"
-  }
- 
-```
-
-### Extra options
-
-you can override the language, otherwise system lang is used
+Add this to `mycroft.conf`:
 
 ```json
+{
   "tts": {
     "module": "ovos-tts-plugin-google-tx",
     "ovos-tts-plugin-google-tx": {
+      "tld": "com",
       "slow": false,
-      "lang": "fr",
-      "tld": "ca"
+      "lang_check": false
     }
-```
-
-the `tld` option can also be set to [force accents](https://gtts.readthedocs.io/en/latest/module.html#localized-accents) and is also useful when ``google.com`` might be blocked within a network but a local or different Google host not
-
-The plugin will automatically recognize the following extra Accents/Dialects and select the correct tld for these langs
-
-```python
-# https://gtts.readthedocs.io/en/latest/module.html#localized-accents
-REGIONAL_CONFIGS = {
-    "en-AU": {"lang": "en", "tld": "com.au"},
-    "en-GB": {"lang": "en", "tld": "co.uk"},
-    "en-US": {"lang": "en", "tld": "us"},
-    "en-CA": {"lang": "en", "tld": "ca"},
-    "en-IN": {"lang": "en", "tld": "co.in"},
-    "en-IE": {"lang": "en", "tld": "ie"},
-    "en-ZA": {"lang": "en", "tld": "co.za"},
-    "en-NG": {"lang": "en", "tld": "com.ng"},
-    "fr-FR": {"lang": "fr", "tld": "fr"},
-    "fr-CA": {"lang": "fr", "tld": "ca"},
-    "pt-BR": {"lang": "pt", "tld": "com.br"},
-    "es-ES": {"lang": "es", "tld": "es"},
-    "es-US": {"lang": "es", "tld": "us"},
-    "es-MX": {"lang": "es", "tld": "com.mx"},
-    "zh-CN": {"lang": "zh-CN"},
-    "zh-TW": {"lang": "zh-TW"}
+  }
 }
 ```
+
+| Key | Default | Effect |
+| :--- | :--- | :--- |
+| `tld` | `"com"` | The host is `translate.google.<tld>`. A [regional tag](docs/languages.md#regional-tags) replaces this value. |
+| `slow` | `false` | `true` requests slow speech. |
+| `lang_check` | `false` | `true` makes gTTS check the language code before the request. Read the [limits](docs/languages.md#limits) first. |
+| `lang` | the `lang` of the `tts` section, or else the top-level `lang` | Applies only to a call that carries no language. See [where the tag comes from](docs/languages.md#where-the-tag-comes-from). |
+
+The plugin has no voice choice: it ignores the `voice` setting.
+
+## Example
+
+```python
+from ovos_tts_plugin_google_tx import GoogleTranslateTTS
+
+tts = GoogleTranslateTTS(config={"slow": False})
+tts.get_tts("hello world", "hello.mp3", lang="en-GB")
+```
+
+The call writes the speech to `hello.mp3` and returns `("hello.mp3", None)`.
+The second value holds phonemes, which this plugin does not supply.
+The tag `en-GB` selects the host `translate.google.co.uk`.
+
+## Documentation
+
+| Page | What you get there |
+| :--- | :--- |
+| [Languages and accents](docs/languages.md) | The code and Google host that each language tag selects, and the limits |
+| [HTTP server and Docker](docs/docker.md) | How to serve the plugin over HTTP from a container |
+| [TTS plugins reference, OVOS technical manual](https://openvoiceos.github.io/beta-technical-manual/tts-plugins-reference/) | The entry for this plugin among the OVOS TTS plugins |
+
+## Related projects
+
+- [ovos-tts-server](https://github.com/OpenVoiceOS/ovos-tts-server) serves a TTS plugin over HTTP.
+- [ovos-plugin-manager](https://github.com/OpenVoiceOS/ovos-plugin-manager) loads and configures TTS plugins.
+
+## Credits
+
+[gTTS](https://github.com/pndurette/gTTS) makes the requests to Google Translate.
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE).
